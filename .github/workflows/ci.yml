@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.0
+    with:
+      node-version: "24"
+      paths: |
+        tools/**
+        scripts/**
+        mcp/**
+        worker/**
+        data/**
+        dist/**
+        rubric/**
+        **/*.md
+        package.json
+        package-lock.json
+        tsconfig.json
+        .github/workflows/ci.yml
+      standard-paths: |
+        tools/**
+        scripts/**
+        mcp/**
+        worker/**
+        data/**
+        dist/**
+        rubric/**
+        package.json
+        package-lock.json
+        tsconfig.json
+        .github/workflows/ci.yml
+      short: |
+        npx tsc --noEmit
+        node tools/checks.ts --self-test
+        node tools/checks.ts
+        node scripts/validate_and_build.ts --self-test
+        node scripts/validate_and_build.ts --check
+        node --test scripts/test_contributors.ts mcp/test-stdio.ts worker/test/worker.test.ts
+      standard: bash tools/secret_scan.sh

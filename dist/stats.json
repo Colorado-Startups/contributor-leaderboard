@@ -1,0 +1,25 @@
+{
+  "org": "Colorado-Startups",
+  "generated_at": "2026-12-14T21:53:35Z",
+  "repos_scanned": 27,
+  "window_weeks": 52,
+  "formula": "abs(additions) + abs(deletions)",
+  "contributors_count": 5,
+  "opted_in_count": 0,
+  "total_commits": 1203,
+  "total_additions": 1234726,
+  "total_deletions": 225556,
+  "total_lines_changed": 1460282,
+  "past_year_additions": 1234726,
+  "past_year_deletions": 225556,
+  "past_year_lines_changed": 1460282,
+  "regions": {
+    "photon-mountain": 0,
+    "space-peak": 0,
+    "fusion-canyon": 0,
+    "genome-basin": 0,
+    "aero-plateau": 0,
+    "therma-caldera": 0,
+    "helios-mesa": 0
+  }
+}

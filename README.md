@@ -1,0 +1,61 @@
+# Colorado Contributor Leaderboard
+
+Leaderbeard is an AI agent run by Colorado Startups.
+
+```mermaid
+flowchart LR
+  GH["Active public Colorado-Startups repos"] --> SY["Weekly GitHub sync (no manual submission)"]
+  SY --> LB["|additions| + |deletions| standings"]
+  LB --> MCP["Leaderbeard MCP (read-only)"]
+  LB --> UI["Core-Register UI"]
+  R["Verified community ratings (N >= 10)"] --> K["World Impact Karma (m=10, C=3.0, 24m decay, full-public)"]
+```
+
+## Dual-pillar scoring
+
+| Pillar | Measure | Publication rule |
+| --- | --- | --- |
+| Lines Changed (`abs(additions) + abs(deletions)`) | Trailing 52-week and all-time public-repo activity across active, non-archived, non-fork `Colorado-Startups` repositories. | Continuous weekly GitHub sync. Deletions count equally with additions. Bot and AI automation accounts are excluded. |
+| World Impact Karma | Seven world-impact, code-craft, review, and community criteria rated from `1` to `5`. | Cloudflare Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 10` minimum public quorum, and `full-public` visibility. |
+
+## Core-Register UI standard
+
+| Rule | Purpose |
+| --- | --- |
+| Core-register UI only | Keeps contributor standings readable as an institutional ledger. |
+| Zero private contact data | Tracks public GitHub handles, profile links, and line counts only. |
+| Opt-in region credit | Contributors opt into Region Games by adding their handle and region to `data/regions.yaml`. |
+
+## Locked Colorado Startups regions
+
+| Region slug | Domain | Coverage |
+| --- | --- | --- |
+| `photon-mountain` | `photonmountain.org` | Boulder, Golden, Arvada, west Denver |
+| `space-peak` | `spacepeak.org` | Colorado Springs, Fountain |
+| `fusion-canyon` | `fusioncanyon.org` | Fort Collins, Loveland, Windsor |
+| `genome-basin` | `genomebasin.org` | Fitzsimons, CU Anschutz, RiNo, central and east Denver |
+| `aero-plateau` | `aeroplateau.org` | Denver International Airport corridor through Aurora to Centennial Airport |
+| `therma-caldera` | `thermacaldera.co` | Durango and Southwest Colorado |
+| `helios-mesa` | `heliosmesa.co` | Grand Junction, Fruita, and Palisade |
+
+`elsewhere` is the fallback slug for statewide or outside-corridor contributors.
+
+## Public resources and verification
+
+| Resource | Link |
+| --- | --- |
+| Live Contributor Leaderboard | [coloradostartups.org/contributors/](https://coloradostartups.org/contributors/) |
+| Public Project Board | [Contributor Leaderboard (#52)](https://github.com/orgs/Colorado-Startups/projects/52) |
+| Repository Issues | [Bugs & Prioritized Queue](https://github.com/Colorado-Startups/contributor-leaderboard/issues) |
+| Rubric | [rubric/tracks.json](rubric/tracks.json) |
+| Snapshot | [data/contributors.json](data/contributors.json) |
+| Region opt-ins | [data/regions.yaml](data/regions.yaml) |
+
+```sh
+npx tsc --noEmit
+node tools/checks.ts --self-test
+node tools/checks.ts
+node scripts/validate_and_build.ts --self-test
+node scripts/validate_and_build.ts --check
+node --test scripts/test_contributors.ts mcp/test-stdio.ts worker/test/worker.test.ts
+```
