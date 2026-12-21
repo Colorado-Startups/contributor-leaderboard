@@ -1,0 +1,24 @@
+{
+  "name": "contributor-leaderboard",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Colorado Contributor Leaderboard: live GitHub |additions| + |deletions| standings, 7-criteria World Impact Karma, Core-Register UI, and Leaderbeard MCP.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check:self-test": "node tools/checks.ts --self-test",
+    "check": "node tools/checks.ts",
+    "validate:self-test": "node scripts/validate_and_build.ts --self-test",
+    "validate": "node scripts/validate_and_build.ts --check",
+    "build": "node scripts/validate_and_build.ts",
+    "sync": "node scripts/sync-contributors.mjs",
+    "test": "node --test scripts/test_contributors.ts mcp/test-stdio.ts worker/test/worker.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

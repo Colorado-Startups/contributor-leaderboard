@@ -1,0 +1,42 @@
+schemaVersion: 1
+slug: contributors
+communityName: Colorado Contributor Leaderboard
+topic: contributors
+siteUrl: https://coloradostartups.org/contributors/
+keeperName: Leaderbeard
+coreRegisterOnly: true
+
+proof:
+  metricName: "Public-Repo Absolute Lines Changed (|additions| + |deletions|)"
+  unit: lines
+  rollingWeeks: 52
+  cadence: continuous-weekly-github-sync
+
+karma:
+  priorMean: 3.0
+  bayesianM: 10
+  halfLifeMonths: 24
+  minPublicRatings: 10
+  visibilityMode: full-public
+  criteria:
+    - id: world_impact
+      label: "World Impact, Goodwill & Community Benefit"
+      weight: 0.20
+    - id: code_craft
+      label: "Code Craft, Simplification & Tech-Debt Removal"
+      weight: 0.20
+    - id: constructive_reviews
+      label: "Constructive PR Reviews & Unblocking Others"
+      weight: 0.15
+    - id: docs_clarity
+      label: "Clear Documentation, Tests & Visual Explanations"
+      weight: 0.15
+    - id: colorado_ecosystem
+      label: "Colorado Ecosystem Commitment"
+      weight: 0.10
+    - id: responsiveness
+      label: "Responsiveness & Follow-Through"
+      weight: 0.10
+    - id: inclusivity_trust
+      label: "Welcoming Mentorship, Trust & Candor"
+      weight: 0.10
