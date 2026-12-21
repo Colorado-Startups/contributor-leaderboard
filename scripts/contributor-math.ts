@@ -1,7 +1,6 @@
-// Zero-dependency contributor leaderboard helpers shared directly between
-// @cs/shared schemas and scripts/contributors/sync-contributors.mjs (Node native TS).
+// Zero-dependency contributor leaderboard helpers shared by
+// scripts/sync-contributors.mjs and scripts/validate_and_build.ts (Node native TS).
 
-export const CONTRIBUTOR_LEADERBOARD_JSON_PATH = "/data/contributor-leaderboard.json";
 export const CONTRIBUTOR_WINDOW_WEEKS = 52;
 export const CONTRIBUTOR_FORMULA = "abs(additions) + abs(deletions)";
 

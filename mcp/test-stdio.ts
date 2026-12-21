@@ -34,9 +34,11 @@ describe("contributor MCP core", () => {
     assert.equal(karma.visibility_mode, "full-public");
   });
 
-  it("filters contributor leaderboard by window", () => {
+  it("filters contributor leaderboard by window and rejects invalid arguments", () => {
     const res = core.runTool("contributor_leaderboard", { window: "all_time" }) as { window: string; count: number };
     assert.equal(res.window, "all_time");
     assert.equal(res.count, snapshot.contributors.length);
+    assert.throws(() => core.runTool("contributor_leaderboard", { window: "decade" }), /window must be/);
+    assert.throws(() => core.runTool("contributor_profile", { id: "   " }), /id is required/);
   });
 });

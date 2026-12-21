@@ -37,5 +37,7 @@ describe("contributor leaderboard worker", () => {
     const json = (await call.json()) as { result: { content: Array<{ text: string }> } };
     const parsed = JSON.parse(json.result.content[0]!.text) as { cadence: string };
     assert.equal(parsed.cadence, "continuous-weekly-github-sync");
+
+    await app.scheduled({ cron: "0 6 * * 1" });
   });
 });

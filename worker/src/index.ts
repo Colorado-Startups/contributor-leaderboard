@@ -73,6 +73,17 @@ async function readLimitedText(request: Request, maxBytes = MAX_BODY_BYTES): Pro
   return new TextDecoder().decode(merged);
 }
 
+function validUrl(url: unknown): string {
+  const text = String(url ?? "").trim();
+  if (!text || text.length > 500 || /[\u0000-\u0020]/.test(text)) return "";
+  try {
+    const u = new URL(text);
+    return /^https?:$/.test(u.protocol) ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 export function renderCoreRegisterHtml(
   snapshot: ContributorSnapshotBundle,
   stats: StatsBundle,
@@ -80,10 +91,13 @@ export function renderCoreRegisterHtml(
 ): string {
   const rows = snapshot.contributors
     .slice(0, 100)
-    .map(
-      (c, i) =>
-        `<tr><td>${i + 1}</td><td><a href="${esc(c.profile_url)}" rel="noopener noreferrer">@${esc(c.login)}</a></td><td>${esc(c.past_year_lines_changed)}</td><td>${esc(c.lines_changed)}</td><td>${esc(c.commits)}</td></tr>`,
-    )
+    .map((c, i) => {
+      const safeUrl = validUrl(c.profile_url);
+      const handle = safeUrl
+        ? `<a href="${esc(safeUrl)}" rel="noopener noreferrer">@${esc(c.login)}</a>`
+        : `@${esc(c.login)}`;
+      return `<tr><td>${i + 1}</td><td>${handle}</td><td>${esc(c.past_year_lines_changed)}</td><td>${esc(c.lines_changed)}</td><td>${esc(c.commits)}</td></tr>`;
+    })
     .join("");
 
   return `<!doctype html>
@@ -124,6 +138,10 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
 </main>
 </body>
 </html>`;
+}
+
+export interface WorkerEnv {
+  readonly REBUILD_WEBHOOK_URL?: string;
 }
 
 export function createWorkerApp(
@@ -219,6 +237,16 @@ export function createWorkerApp(
         }
       }
       return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    },
+
+    async scheduled(event: { readonly cron?: string }, env: WorkerEnv = {}): Promise<void> {
+      console.log(
+        JSON.stringify({
+          event: "weekly-contributor-sync-check",
+          cron: event.cron ?? "manual",
+          webhookConfigured: Boolean(env.REBUILD_WEBHOOK_URL),
+        }),
+      );
     },
   };
 }

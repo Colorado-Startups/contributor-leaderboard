@@ -30,15 +30,25 @@ flowchart LR
 
 | Region slug | Domain | Coverage |
 | --- | --- | --- |
-| `photon-mountain` | `photonmountain.org` | Boulder, Golden, Arvada, west Denver |
-| `space-peak` | `spacepeak.org` | Colorado Springs, Fountain |
-| `fusion-canyon` | `fusioncanyon.org` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.org` | Fitzsimons, CU Anschutz, RiNo, central and east Denver |
-| `aero-plateau` | `aeroplateau.org` | Denver International Airport corridor through Aurora to Centennial Airport |
+| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, west Denver |
+| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
+| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
+| `genome-basin` | `genomebasin.co` | Fitzsimons, CU Anschutz, RiNo, central and east Denver |
+| `aero-plateau` | `aeroplateau.co` | Denver International Airport corridor through Aurora to Centennial Airport |
 | `therma-caldera` | `thermacaldera.co` | Durango and Southwest Colorado |
 | `helios-mesa` | `heliosmesa.co` | Grand Junction, Fruita, and Palisade |
 
 `elsewhere` is the fallback slug for statewide or outside-corridor contributors.
+
+## Leaderbeard MCP (`io.github.Colorado-Startups/contributor-leaderboard`)
+
+**Leaderbeard is an AI agent run by Colorado Startups.** Its contributor tools are read-only: `search_contributors`, `contributor_profile`, `contributor_leaderboard`, `contributor_impact_karma`, and `contributor_summary`.
+
+| Mode | Endpoint or command | Protocol support |
+| --- | --- | --- |
+| Aggregated Streamable HTTP | `https://coloradostartups.org/mcp/leaderbeard` | Shared five-board Leaderbeard MCP endpoint. |
+| Standalone Worker HTTP | `/mcp/contributors` | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`). |
+| Local Stdio | `node mcp/stdio-server.ts` | Offline read-only JSON-RPC over stdio against `dist/contributors.json`. |
 
 ## Public resources and verification
 

@@ -220,7 +220,7 @@ export function createContributorCore(
     }
 
     if (name === "contributor_profile") {
-      if (!args.id) throw new Error("id is required");
+      if (!args.id || !norm(args.id)) throw new Error("id is required");
       const needle = norm(args.id);
       return {
         disclosure: DISCLOSURE,
@@ -230,6 +230,9 @@ export function createContributorCore(
     }
 
     if (name === "contributor_leaderboard") {
+      if (args.window !== undefined && args.window !== "past_year" && args.window !== "all_time") {
+        throw new Error('window must be "past_year" or "all_time"');
+      }
       const windowMode = args.window === "all_time" ? "all_time" : "past_year";
       const repoNeedle = args.repo ? norm(args.repo) : "";
       const filtered = repoNeedle

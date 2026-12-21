@@ -207,6 +207,31 @@ export function validateSnapshot(raw: unknown): ContributorSnapshot {
     assert.ok(Array.isArray(c.repos), `contributors[${idx}].repos must be array`);
     assert.ok(Array.isArray(c.top_repos), `contributors[${idx}].top_repos must be array`);
     assert.equal(reposCount, c.top_repos.length, `repos_count mismatch for ${id}`);
+    assert.equal(reposCount, c.repos.length, `repos length mismatch for ${id}`);
+    const topRepos: RepoBreakdown[] = c.top_repos.map((rawRepo, rIdx) => {
+      assert.ok(rawRepo && typeof rawRepo === "object" && !Array.isArray(rawRepo), `contributors[${idx}].top_repos[${rIdx}] must be object`);
+      const rr = rawRepo as Record<string, unknown>;
+      const repoName = assertString(rr.repo, `contributors[${idx}].top_repos[${rIdx}].repo`);
+      const rAdd = assertNonNegInt(rr.additions, `contributors[${idx}].top_repos[${rIdx}].additions`);
+      const rDel = assertNonNegInt(rr.deletions, `contributors[${idx}].top_repos[${rIdx}].deletions`);
+      const rLines = assertNonNegInt(rr.lines_changed, `contributors[${idx}].top_repos[${rIdx}].lines_changed`);
+      assert.equal(rLines, computeLinesChanged(rAdd, rDel), `repo lines_changed mismatch for ${id}/${repoName}`);
+      const rPyAdd = assertNonNegInt(rr.past_year_additions, `contributors[${idx}].top_repos[${rIdx}].past_year_additions`);
+      const rPyDel = assertNonNegInt(rr.past_year_deletions, `contributors[${idx}].top_repos[${rIdx}].past_year_deletions`);
+      const rPyLines = assertNonNegInt(rr.past_year_lines_changed, `contributors[${idx}].top_repos[${rIdx}].past_year_lines_changed`);
+      assert.equal(rPyLines, computeLinesChanged(rPyAdd, rPyDel), `repo past_year_lines_changed mismatch for ${id}/${repoName}`);
+      const rCommits = assertNonNegInt(rr.commits, `contributors[${idx}].top_repos[${rIdx}].commits`);
+      return {
+        repo: repoName,
+        additions: rAdd,
+        deletions: rDel,
+        lines_changed: rLines,
+        past_year_additions: rPyAdd,
+        past_year_deletions: rPyDel,
+        past_year_lines_changed: rPyLines,
+        commits: rCommits,
+      };
+    });
     return {
       id,
       login,
@@ -220,8 +245,8 @@ export function validateSnapshot(raw: unknown): ContributorSnapshot {
       past_year_lines_changed: pastYearLinesChanged,
       commits,
       repos_count: reposCount,
-      repos: c.repos.map((r) => String(r)),
-      top_repos: c.top_repos as RepoBreakdown[],
+      repos: c.repos.map((r) => assertString(r, `contributors[${idx}].repos[]`)),
+      top_repos: topRepos,
     };
   });
 
