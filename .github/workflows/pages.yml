@@ -41,7 +41,7 @@ jobs:
           node --test scripts/test_contributors.ts
           printf '%s\n' \
             '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Colorado Startups Contributor Leaderboard Feed</title></head>' \
-            '<body><h1>Colorado Startups Contributor Leaderboard Feed</h1><p>Leaderbeard is an AI agent run by Colorado Startups. Public JSON feed for <a href="https://coloradostartups.org/contributors/">coloradostartups.org/contributors/</a>.</p>' \
+            '<body><h1>Colorado Startups Contributor Leaderboard Feed</h1><p>Leaderbeard is an AI-powered Hero Agent and open-source leaderboard engine run by Colorado Startups. Public JSON feed for <a href="https://coloradostartups.org/contributors/">coloradostartups.org/contributors/</a>.</p>' \
             '<ul><li><a href="./contributors.json">contributors.json</a></li><li><a href="./stats.json">stats.json</a></li><li><a href="./impact-karma.json">impact-karma.json</a></li></ul></body></html>' \
             > dist/index.html
 

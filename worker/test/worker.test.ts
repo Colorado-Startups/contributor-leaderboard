@@ -11,7 +11,7 @@ describe("contributor leaderboard worker", () => {
     assert.equal(html.status, 200);
     const body = await html.text();
     assert.match(body, /Colorado Contributor Leaderboard/);
-    assert.match(body, /Leaderbeard is an AI agent run by Colorado Startups/);
+    assert.match(body, /Leaderbeard is an AI-powered Hero Agent and open-source leaderboard engine run by Colorado Startups/);
     assert.equal((body.match(/id="rate-karma"/g) ?? []).length, 1);
     assert.ok(body.includes('data-quest-key="karma-contributors"'));
     assert.ok(body.includes('data-member-quest-id="karma_contributors"'));
