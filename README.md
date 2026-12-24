@@ -55,6 +55,8 @@ flowchart LR
 | Resource | Link |
 | --- | --- |
 | Live Contributor Leaderboard | [coloradostartups.org/contributors/](https://coloradostartups.org/contributors/) |
+| GitHub Pages JSON Feed | [colorado-startups.github.io/contributor-leaderboard/](https://colorado-startups.github.io/contributor-leaderboard/) |
+| Official MCP Registry | `io.github.Colorado-Startups/contributor-leaderboard` (live `v1.0.0`) |
 | Public Project Board | [Contributor Leaderboard (#52)](https://github.com/orgs/Colorado-Startups/projects/52) |
 | Repository Issues | [Bugs & Prioritized Queue](https://github.com/Colorado-Startups/contributor-leaderboard/issues) |
 | Rubric | [rubric/tracks.json](rubric/tracks.json) |
