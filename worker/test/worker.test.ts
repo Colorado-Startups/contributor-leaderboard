@@ -12,6 +12,11 @@ describe("contributor leaderboard worker", () => {
     const body = await html.text();
     assert.match(body, /Colorado Contributor Leaderboard/);
     assert.match(body, /Leaderbeard is an AI agent run by Colorado Startups/);
+    assert.equal((body.match(/id="rate-karma"/g) ?? []).length, 1);
+    assert.ok(body.includes('data-quest-key="karma-contributors"'));
+    assert.ok(body.includes('data-member-quest-id="karma_contributors"'));
+    assert.ok(body.includes('data-fast-path="verified-member"'));
+    assert.ok(body.includes("https://coloradostartups.org/contributors/rate/#rate-karma"));
 
     for (const path of ["/contributors.json", "/stats.json", "/impact-karma.json", "/.well-known/oauth-protected-resource"]) {
       const res = await app.fetch(new Request(`https://contributors.example.com${path}`));
