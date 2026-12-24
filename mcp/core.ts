@@ -1,7 +1,7 @@
 // Pure, dependency-free Leaderbeard Contributor MCP definitions and read-only tool logic.
 // Zero Node builtins or import.meta.url so Node stdio and Cloudflare Workers share one core.
 
-export const DISCLOSURE = "Leaderbeard is an AI agent run by Colorado Startups." as const;
+export const DISCLOSURE = "Leaderbeard is an AI-powered Hero Agent and open-source leaderboard engine run by Colorado Startups. Its MCP endpoint is read-only and AI can make mistakes, so verify leaderboard scores, nominations, and Cloudflare changes before publishing." as const;
 
 export const SERVER_ID = "io.github.Colorado-Startups/contributor-leaderboard" as const;
 
@@ -101,7 +101,7 @@ export const SERVER_INFO = {
   id: SERVER_ID,
   name: "contributor-leaderboard",
   title: "Leaderbeard Contributor Leaderboard by Colorado Startups",
-  version: "1.0.0",
+  version: "1.0.1",
   description: DISCLOSURE,
 } as const;
 

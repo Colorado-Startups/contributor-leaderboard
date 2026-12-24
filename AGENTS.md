@@ -6,7 +6,7 @@
 | Cadence | Continuous weekly GitHub sync for `|additions| + |deletions|` and real-time World Impact Karma ratings (`N >= 10`, `full-public`). No manual submission form exists for contributors. |
 | Privacy | Zero personal email addresses, private repo data, or key values in git. Use `example.com` or `*.invalid` domains in tests only. |
 | Writing | Visuals first. One idea per sentence. No em or en dashes. Spell out Colorado in prose. Use rate, rating, and nominate terminology. |
-| Disclosure | Leaderbeard is an AI agent run by Colorado Startups wherever it appears. |
+| Disclosure | Leaderbeard is an AI-powered Hero Agent run by Colorado Startups wherever it appears (Brand Decision 147, [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)). |
 | Checks | Run `npx tsc --noEmit`, `node tools/checks.ts --self-test`, `node tools/checks.ts`, `node scripts/validate_and_build.ts --self-test`, `node scripts/validate_and_build.ts --check`, and `node --test scripts/test_contributors.ts mcp/test-stdio.ts worker/test/worker.test.ts`. |
 | Shipping | Branch from `main`, sign off commits (`git commit -s`), open a PR, and disclose agent help. Never push `main` without review. |
 | Backlog | Project cards on Board #52 are session-sized mini-plans with outcome, scope, dependencies, and acceptance. Bounded bugs and quick fixes stay repository Issues. |

@@ -1,6 +1,6 @@
 # Colorado Contributor Leaderboard
 
-Leaderbeard is an AI agent run by Colorado Startups.
+Leaderbeard is an AI-powered Hero Agent and open-source leaderboard engine run by Colorado Startups. Its MCP endpoint is read-only and AI can make mistakes, so verify leaderboard scores, nominations, and Cloudflare changes before publishing ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147).
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Leaderbeard MCP (`io.github.Colorado-Startups/contributor-leaderboard`)
 
-**Leaderbeard is an AI agent run by Colorado Startups.** Its contributor tools are read-only: `search_contributors`, `contributor_profile`, `contributor_leaderboard`, `contributor_impact_karma`, and `contributor_summary`.
+**Leaderbeard is an AI-powered Hero Agent and open-source leaderboard engine run by Colorado Startups.** Its MCP endpoint is read-only and AI can make mistakes, so verify leaderboard scores, nominations, and Cloudflare changes before publishing. Its contributor tools are read-only: `search_contributors`, `contributor_profile`, `contributor_leaderboard`, `contributor_impact_karma`, and `contributor_summary`.
 
 | Mode | Endpoint or command | Protocol support |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ flowchart LR
 | --- | --- |
 | Live Contributor Leaderboard | [coloradostartups.org/contributors/](https://coloradostartups.org/contributors/) |
 | GitHub Pages JSON Feed | [colorado-startups.github.io/contributor-leaderboard/](https://colorado-startups.github.io/contributor-leaderboard/) |
-| Official MCP Registry | `io.github.Colorado-Startups/contributor-leaderboard` (live `v1.0.0`) |
+| Official MCP Registry | `io.github.Colorado-Startups/contributor-leaderboard` (`v1.0.1` target; live `v1.0.0`) |
 | Public Project Board | [Contributor Leaderboard (#52)](https://github.com/orgs/Colorado-Startups/projects/52) |
 | Repository Issues | [Bugs & Prioritized Queue](https://github.com/Colorado-Startups/contributor-leaderboard/issues) |
 | Rubric | [rubric/tracks.json](rubric/tracks.json) |
