@@ -17,6 +17,11 @@ describe("contributor leaderboard worker", () => {
     assert.ok(body.includes('data-member-quest-id="karma_contributors"'));
     assert.ok(body.includes('data-fast-path="verified-member"'));
     assert.ok(body.includes("https://coloradostartups.org/contributors/rate/#rate-karma"));
+    assert.ok(body.includes("verified Colorado Startups account"));
+    assert.ok(body.includes("one rating per contributor"));
+    assert.ok(body.includes("update it anytime"));
+    assert.equal(body.includes("anonymous raters confirm"), false);
+    assert.equal(body.includes("Turnstile"), false);
 
     for (const path of ["/contributors.json", "/stats.json", "/impact-karma.json", "/.well-known/oauth-protected-resource"]) {
       const res = await app.fetch(new Request(`https://contributors.example.com${path}`));
