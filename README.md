@@ -16,7 +16,7 @@ flowchart LR
 | Pillar | Measure | Publication rule |
 | --- | --- | --- |
 | Lines Changed (`abs(additions) + abs(deletions)`) | Trailing 52-week and all-time public-repo activity across active, non-archived, non-fork `Colorado-Startups` repositories. | Continuous weekly GitHub sync. Deletions count equally with additions. Bot and AI automation accounts are excluded. |
-| World Impact Karma | Seven world-impact, code-craft, review, and community criteria rated from `1` to `5`. | Verified community members fast-path (no extra confirmation email); Cloudflare Turnstile and one-click email verification fallback. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 10` minimum public quorum, and `full-public` visibility. Anchor: `#rate-karma` (`karma-contributors` / `karma_contributors`) at `https://coloradostartups.org/contributors/rate/#rate-karma`. |
+| World Impact Karma | Seven world-impact, code-craft, review, and community criteria rated from `1` to `5`. | Verified Colorado Startups account required; one active rating per contributor per account, updatable anytime. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 10` minimum public quorum, and `full-public` visibility. Anchor: `#rate-karma` (`karma-contributors` / `karma_contributors`) at `https://coloradostartups.org/contributors/rate/#rate-karma`. |
 
 ## Core-Register UI standard
 
