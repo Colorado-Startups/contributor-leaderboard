@@ -24,23 +24,23 @@ karma:
   verifiedSessionFastPath: true
   criteria:
     - id: world_impact
-      label: "World Impact, Goodwill & Community Benefit"
+      label: "Open-State Impact"
       weight: 0.20
     - id: code_craft
-      label: "Code Craft, Simplification & Tech-Debt Removal"
+      label: "Clean Craft & Debt Slayer"
       weight: 0.20
     - id: constructive_reviews
-      label: "Constructive PR Reviews & Unblocking Others"
+      label: "Unblocker PR Reviews"
       weight: 0.15
     - id: docs_clarity
-      label: "Clear Documentation, Tests & Visual Explanations"
+      label: "Crystal-Clear Docs & Tests"
       weight: 0.15
     - id: colorado_ecosystem
-      label: "Colorado Ecosystem Commitment"
+      label: "Colorado Builder Pride"
       weight: 0.10
     - id: responsiveness
-      label: "Responsiveness & Follow-Through"
+      label: "Reliable Shipper"
       weight: 0.10
     - id: inclusivity_trust
-      label: "Welcoming Mentorship, Trust & Candor"
+      label: "Welcoming Teammate"
       weight: 0.10

@@ -38,44 +38,58 @@
       "criteria": [
         {
           "id": "world_impact",
-          "title": "World Impact, Goodwill & Community Benefit",
-          "weight": 0.2
+          "title": "Open-State Impact",
+          "weight": 0.2,
+          "low_anchor": "Drive-by noise",
+          "high_anchor": "Powers tools every founder uses"
         },
         {
           "id": "code_craft",
-          "title": "Code Craft, Simplification & Tech-Debt Removal",
-          "weight": 0.2
+          "title": "Clean Craft & Debt Slayer",
+          "weight": 0.2,
+          "low_anchor": "Fragile hacks",
+          "high_anchor": "Crisp code and bold deletions"
         },
         {
           "id": "constructive_reviews",
-          "title": "Constructive PR Reviews & Unblocking Others",
-          "weight": 0.15
+          "title": "Unblocker PR Reviews",
+          "weight": 0.15,
+          "low_anchor": "Nitpick gatekeeper",
+          "high_anchor": "Kind reviews that get PRs shipped"
         },
         {
           "id": "docs_clarity",
-          "title": "Clear Documentation, Tests & Visual Explanations",
-          "weight": 0.15
+          "title": "Crystal-Clear Docs & Tests",
+          "weight": 0.15,
+          "low_anchor": "Zero context",
+          "high_anchor": "Leaves repos easier to grok"
         },
         {
           "id": "colorado_ecosystem",
-          "title": "Colorado Ecosystem Commitment",
-          "weight": 0.1
+          "title": "Colorado Builder Pride",
+          "weight": 0.1,
+          "low_anchor": "Disconnected",
+          "high_anchor": "Champions local open source"
         },
         {
           "id": "responsiveness",
-          "title": "Responsiveness & Follow-Through",
-          "weight": 0.1
+          "title": "Reliable Shipper",
+          "weight": 0.1,
+          "low_anchor": "Drops and disappears",
+          "high_anchor": "Follows through to green CI"
         },
         {
           "id": "inclusivity_trust",
-          "title": "Welcoming Mentorship, Trust & Candor",
-          "weight": 0.1
+          "title": "Welcoming Teammate",
+          "weight": 0.1,
+          "low_anchor": "Intimidating",
+          "high_anchor": "Helps newcomers land PR #1"
         }
       ],
       "tiers": [
         {
           "id": "peak-backer",
-          "label": "Peak Backer",
+          "label": "Summit Shipper",
           "min": 4.3,
           "max": 5.0,
           "tone": "positive",
@@ -83,7 +97,7 @@
         },
         {
           "id": "basecamp-ally",
-          "label": "Basecamp Ally",
+          "label": "Core Builder",
           "min": 3.6,
           "max": 4.29,
           "tone": "positive",
@@ -91,7 +105,7 @@
         },
         {
           "id": "trail-partner",
-          "label": "Trail Partner",
+          "label": "Trail Committer",
           "min": 2.8,
           "max": 3.59,
           "tone": "neutral",
@@ -99,7 +113,7 @@
         },
         {
           "id": "rocky-path",
-          "label": "Rocky Path",
+          "label": "Flaky Build",
           "min": 2.0,
           "max": 2.79,
           "tone": "caution",
@@ -107,7 +121,7 @@
         },
         {
           "id": "greedy-goblin",
-          "label": "Greedy Goblin",
+          "label": "Merge Gremlin",
           "min": 1.0,
           "max": 1.99,
           "tone": "caution",
