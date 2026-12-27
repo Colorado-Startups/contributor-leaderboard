@@ -89,7 +89,8 @@
       "tiers": [
         {
           "id": "peak-backer",
-          "label": "Summit Shipper",
+          "label": "Shipper Titan",
+          "mascot": "titan",
           "min": 4.3,
           "max": 5.0,
           "tone": "positive",
@@ -97,7 +98,8 @@
         },
         {
           "id": "basecamp-ally",
-          "label": "Core Builder",
+          "label": "Craft Dwarf",
+          "mascot": "dwarf",
           "min": 3.6,
           "max": 4.29,
           "tone": "positive",
@@ -105,7 +107,8 @@
         },
         {
           "id": "trail-partner",
-          "label": "Trail Committer",
+          "label": "Commit Gnome",
+          "mascot": "gnome",
           "min": 2.8,
           "max": 3.59,
           "tone": "neutral",
@@ -113,7 +116,8 @@
         },
         {
           "id": "rocky-path",
-          "label": "Flaky Build",
+          "label": "Merge Gremlin",
+          "mascot": "gremlin",
           "min": 2.0,
           "max": 2.79,
           "tone": "caution",
@@ -121,7 +125,8 @@
         },
         {
           "id": "greedy-goblin",
-          "label": "Merge Gremlin",
+          "label": "Nitpick Goblin",
+          "mascot": "goblin",
           "min": 1.0,
           "max": 1.99,
           "tone": "caution",
