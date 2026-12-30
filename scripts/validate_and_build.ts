@@ -23,12 +23,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const VALID_REGIONS = new Set([
   "photon-mountain",
-  "space-peak",
-  "fusion-canyon",
-  "genome-basin",
-  "aero-plateau",
-  "therma-caldera",
-  "helios-mesa",
+  "fluxon-ridge",
+  "plasma-prairie",
+  "neuron-basin",
+  "graviton-upland",
+  "therma-mesa",
+  "zeolite-plateau",
 ]);
 
 export interface RepoBreakdown {
