@@ -32,8 +32,8 @@ describe("validate_and_build", () => {
   it("parses empty and valid region opt-in lists", () => {
     assert.deepEqual(parseRegionOptIns("schema_version: 1\ncontributors: []\n"), []);
     assert.deepEqual(
-      parseRegionOptIns("schema_version: 1\ncontributors:\n  - id: Builder_1\n    login: Builder_1\n    region: aero-plateau\n"),
-      [{ id: "builder-1", login: "Builder_1", region: "aero-plateau" }],
+      parseRegionOptIns("schema_version: 1\ncontributors:\n  - id: Builder_1\n    login: Builder_1\n    region: graviton-upland\n"),
+      [{ id: "builder-1", login: "Builder_1", region: "graviton-upland" }],
     );
   });
 
